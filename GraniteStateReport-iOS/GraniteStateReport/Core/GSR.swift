@@ -4,16 +4,24 @@ import Foundation
 /// so a change to the site (a new page slug, a new phone number) is a one-line edit.
 enum GSR {
     static let name = "Granite State Report"
-    static let tagline = "Documents First Reporting and Analysis"
+    /// The line under the masthead on the site's front page.
+    static let tagline = "Independent New Hampshire Journalism"
+    static let location = "Franklin, NH"
+    /// The front page's own description of the publication.
+    static let standfirst = "Records-first reporting on New Hampshire\u{2019}s courts, police, public money, and the Right-to-Know law. No paywall on the reporting."
 
     static let host = "granitestatereport.com"
     static let siteURL = URL(string: "https://granitestatereport.com")!
     static let apiBaseURL = URL(string: "https://granitestatereport.com/wp-json")!
 
-    static let email = "granitestatereport@gmail.com"
+    // Contact details as the site publishes them in its "Reach the editor" panel.
+    static let email = "editor@granitestatereport.com"
+    static let emailURL = URL(string: "mailto:editor@granitestatereport.com")!
     static let phoneDisplay = "603-931-9264"
     static let phoneURL = URL(string: "tel:+16039319264")!
-    static let emailURL = URL(string: "mailto:granitestatereport@gmail.com")!
+    static let signalName = "GraniteStateReport.09"
+    static let signalURL = URL(string: "https://signal.me/#eu/2UqjPNE4nfo0Rj4vYOtuDvBTVw-0uZp8gdU-9Dr_ycK8bJ29bAJIJr8jlsxYUBXq")!
+    static let mailingAddress = "Granite State Report, 92 Sanborn St., Franklin, NH 03235"
 
     /// Background refresh identifier. Must match BGTaskSchedulerPermittedIdentifiers in Info.plist.
     static let refreshTaskID = "com.granitestatereport.app.refresh"
@@ -25,6 +33,11 @@ enum GSR {
 
     static func page(_ slug: String) -> URL {
         siteURL.appendingPathComponent(slug, isDirectory: true)
+    }
+
+    /// A site URL from a path that may carry a query or fragment, such as "/archive/#records".
+    static func link(_ path: String) -> URL {
+        URL(string: "https://" + host + path) ?? siteURL
     }
 
     /// Pages that take money. App Store rules require these to open in Safari, outside the app.

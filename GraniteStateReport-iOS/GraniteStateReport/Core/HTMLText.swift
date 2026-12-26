@@ -81,6 +81,29 @@ enum HTMLText {
             .flatMap { URL(string: decodeEntities($0)) }
     }
 
+    /// Open polls from the HTML fragment the site's Your Voice feed returns.
+    static func voicePolls(in html: String) -> [VoicePoll] {
+        let pattern = "gsrv-chip--open\"[^>]*>([^<]*)<[\\s\\S]*?class=\"[^\"]*gsrv-q[^\"]*\"[^>]*>\\s*<a[^>]*?href=\"([^\"]+)\"[^>]*>([\\s\\S]*?)</a>"
+        guard let regex = try? NSRegularExpression(pattern: pattern, options: [.caseInsensitive]) else {
+            return []
+        }
+        let range = NSRange(html.startIndex..<html.endIndex, in: html)
+        var polls: [VoicePoll] = []
+        for match in regex.matches(in: html, options: [], range: range) {
+            guard match.numberOfRanges == 4,
+                  let statusRange = Range(match.range(at: 1), in: html),
+                  let linkRange = Range(match.range(at: 2), in: html),
+                  let questionRange = Range(match.range(at: 3), in: html),
+                  let url = URL(string: decodeEntities(String(html[linkRange])), relativeTo: GSR.siteURL)?.absoluteURL
+            else { continue }
+            let question = plain(String(html[questionRange]))
+            guard !question.isEmpty, !polls.contains(where: { $0.url == url }) else { continue }
+            let status = plain(String(html[statusRange]))
+            polls.append(VoicePoll(question: question, url: url, status: status.isEmpty ? nil : status))
+        }
+        return polls
+    }
+
     /// First capture group of the first match, or nil.
     static func firstMatch(in text: String, pattern: String) -> String? {
         guard let regex = try? NSRegularExpression(pattern: pattern, options: [.caseInsensitive]) else {

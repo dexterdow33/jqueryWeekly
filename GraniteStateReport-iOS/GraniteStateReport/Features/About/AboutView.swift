@@ -20,10 +20,16 @@ struct AboutView: View {
                             .scaledToFit()
                             .frame(maxWidth: 280)
                             .accessibilityLabel(GSR.name)
-                        Text(GSR.tagline)
+                        Text("\(GSR.tagline) \u{00B7} \(GSR.location)".uppercased())
+                            .font(.caption2.weight(.bold))
+                            .tracking(1.2)
+                            .foregroundStyle(Color.gsrBrick)
+                            .multilineTextAlignment(.center)
+                        Text(GSR.standfirst)
                             .font(.gsrSerif(15, bold: false, relativeTo: .subheadline))
                             .italic()
                             .foregroundStyle(Color.gsrMuted)
+                            .multilineTextAlignment(.center)
                     }
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 10)
@@ -37,31 +43,48 @@ struct AboutView: View {
                     Text("The app checks the site for new stories in the background. iOS decides when that happens, so an alert can arrive some time after a story is published.")
                 }
 
-                Section("Send us something") {
-                    pageRow("Send a Tip", slug: "tips", icon: "envelope.badge")
-                    pageRow("Tell Us Your Story", slug: "share-your-story", icon: "text.bubble")
+                Section {
                     Button {
                         openURL(GSR.emailURL)
                     } label: {
                         Label(GSR.email, systemImage: "envelope")
                     }
                     Button {
+                        openURL(GSR.signalURL)
+                    } label: {
+                        Label("Signal: \(GSR.signalName)", systemImage: "lock.shield")
+                    }
+                    Button {
                         openURL(GSR.phoneURL)
                     } label: {
                         Label(GSR.phoneDisplay, systemImage: "phone")
                     }
+                } header: {
+                    Text("Reach the editor")
+                } footer: {
+                    Text("For anything sensitive, use Signal or the mail. By mail, no return address: \(GSR.mailingAddress)")
+                }
+
+                Section("Send us something") {
+                    pageRow("Send a Tip", slug: "tips", icon: "lightbulb")
+                    pageRow("Send Documents", slug: "nothing-to-see-here", icon: "doc.text")
+                    pageRow("Send Research Files", slug: "research-files", icon: "chart.bar.doc.horizontal")
+                    pageRow("Tell Us Your Story", slug: "share-your-story", icon: "text.bubble")
                 }
 
                 Section("About Granite State Report") {
-                    pageRow("About", slug: "about", icon: "info.circle")
+                    pageRow("Start Here", slug: "start-here", icon: "signpost.right")
+                    pageRow("About GSR", slug: "about", icon: "info.circle")
+                    pageRow("The Editor", slug: "editor", icon: "person")
+                    pageRow("How GSR Is Made", slug: "how-this-is-made", icon: "hammer")
                     pageRow("Mission Statement", slug: "mission", icon: "flag")
-                    pageRow("The Constitution of Granite State Report", slug: "constitution", icon: "scroll")
+                    pageRow("Constitution", slug: "constitution", icon: "scroll")
                     pageRow("Code of Ethics", slug: "code-of-ethics", icon: "checkmark.seal")
-                    pageRow("How Granite State Report Is Made", slug: "how-this-is-made", icon: "hammer")
-                    pageRow("Editor", slug: "editor", icon: "person")
+                    pageRow("Granite State Honors", slug: "honors", icon: "rosette")
                 }
 
                 Section("Corrections") {
+                    pageRow("Recent Updates & Corrections", slug: "updated", icon: "clock.arrow.circlepath")
                     pageRow("Corrections Register", slug: "corrections", icon: "list.bullet.clipboard")
                     pageRow("Corrections Policy", slug: "corrections-policy", icon: "doc.text")
                 }
@@ -79,6 +102,8 @@ struct AboutView: View {
                 Section("Legal") {
                     pageRow("Privacy Policy", slug: "privacy-policy", icon: "hand.raised")
                     pageRow("Terms of Use", slug: "terms-of-use", icon: "doc.plaintext")
+                    pageRow("Comment Policy", slug: "comment-policy", icon: "bubble.left")
+                    pageRow("DMCA & Copyright", slug: "dmca-copyright", icon: "c.circle")
                     pageRow("Accessibility", slug: "accessibility", icon: "accessibility")
                 }
 

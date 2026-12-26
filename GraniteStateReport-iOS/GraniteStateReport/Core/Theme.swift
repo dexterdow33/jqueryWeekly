@@ -24,6 +24,10 @@ extension Color {
     static let gsrSurface = adaptive(light: 0xFFFFFF, dark: 0x1A1E24)
     /// Hairlines.
     static let gsrRule = adaptive(light: 0xD9D2C6, dark: 0x2E333B)
+    /// The navy panel behind the reader poll. Stays navy at night.
+    static let gsrNavy = adaptive(light: 0x1A2E4A, dark: 0x1D3252)
+    /// The warm tile the site uses for its tool cards.
+    static let gsrTile = adaptive(light: 0xF4E8DD, dark: 0x241F1A)
     /// Image slots before the image arrives.
     static let gsrPlaceholder = adaptive(light: 0xECE8E0, dark: 0x22272E)
 }
@@ -54,6 +58,25 @@ struct Kicker: View {
             .tracking(1.4)
             .foregroundStyle(Color.gsrBrick)
             .lineLimit(1)
+    }
+}
+
+/// The front page's block label: brick capitals over a heavy ink rule.
+struct SectionHeader: View {
+    let text: String
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(text.uppercased())
+                .font(.caption.weight(.bold))
+                .tracking(1.6)
+                .foregroundStyle(Color.gsrBrick)
+                .accessibilityAddTraits(.isHeader)
+            Rectangle()
+                .fill(Color.gsrInk)
+                .frame(height: 2)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 

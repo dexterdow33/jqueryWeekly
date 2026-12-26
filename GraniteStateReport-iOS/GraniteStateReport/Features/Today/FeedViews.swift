@@ -109,6 +109,8 @@ struct FeedContent: View {
     let feed: FeedModel
     var showsLead = false
     var emptyTitle = "No stories here yet"
+    /// Show only the first stories and stop there. The front page uses this; nil means the whole feed.
+    var limit: Int? = nil
 
     @Environment(SectionStore.self) private var sections
     @Environment(Library.self) private var library
@@ -142,7 +144,8 @@ struct FeedContent: View {
                         .padding(.horizontal, 16)
                         .padding(.vertical, 10)
                 }
-                ForEach(Array(feed.articles.enumerated()), id: \.element.id) { index, article in
+                let shown = limit.map { Array(feed.articles.prefix($0)) } ?? feed.articles
+                ForEach(Array(shown.enumerated()), id: \.element.id) { index, article in
                     let isLead = showsLead && index == 0
                     NavigationLink(value: Route.article(article)) {
                         if isLead {
@@ -157,6 +160,7 @@ struct FeedContent: View {
                     .buttonStyle(.plain)
                     .contextMenu { ArticleMenuItems(article: article, library: library) }
                     .onAppear {
+                        guard limit == nil else { return }
                         Task { await feed.loadMoreIfNeeded(after: article) }
                     }
 

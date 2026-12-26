@@ -48,6 +48,10 @@ extension View {
                 ArticleView(source: .slug(slug))
             case .category(let category):
                 CategoryFeedView(category: category)
+            case .allReports:
+                AllReportsView()
+            case .hub(let hub):
+                HubView(hub: hub)
             }
         }
     }

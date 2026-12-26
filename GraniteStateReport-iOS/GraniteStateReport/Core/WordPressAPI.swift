@@ -97,12 +97,14 @@ final class WordPressAPI {
         let query = [
             URLQueryItem(name: "per_page", value: "100"),
             URLQueryItem(name: "hide_empty", value: "true"),
-            URLQueryItem(name: "_fields", value: "id,name,slug,count,parent")
+            URLQueryItem(name: "_fields", value: "id,name,slug,count,parent,description")
         ]
         let (data, _) = try await request(path: "/wp/v2/categories", query: query)
         return try decode([NewsCategory].self, from: data).map { category in
             var decoded = category
             decoded.name = HTMLText.decodeEntities(category.name)
+            let summary = HTMLText.plain(category.description ?? "")
+            decoded.description = summary.isEmpty ? nil : summary
             return decoded
         }
     }
@@ -117,6 +119,16 @@ final class WordPressAPI {
     func mediaCatalog() async throws -> MediaCatalog {
         let (data, _) = try await request(path: "/gsr-radio/v1/stations", query: [])
         return try decode(MediaCatalog.self, from: data)
+    }
+
+    /// Polls open for votes right now. The site sends them as an HTML fragment.
+    func voicePolls() async throws -> [VoicePoll] {
+        let (data, _) = try await request(path: "/gsr-voice/v1/drawer", query: [])
+        return HTMLText.voicePolls(in: try decode(VoiceDrawer.self, from: data).html)
+    }
+
+    private struct VoiceDrawer: Decodable {
+        let html: String
     }
 
     // MARK: Plumbing

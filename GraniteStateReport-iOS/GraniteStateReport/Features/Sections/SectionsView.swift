@@ -33,6 +33,25 @@ struct SectionsView: View {
 
     private var list: some View {
         List {
+            if SiteDirectory.series.contains(where: { sections.category(slug: $0.slug) != nil }) {
+              Section("Series") {
+                ForEach(SiteDirectory.series) { link in
+                    if let category = sections.category(slug: link.slug) {
+                        NavigationLink(value: Route.category(category)) {
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text(link.title)
+                                    .font(.body.weight(.semibold))
+                                    .foregroundStyle(Color.gsrInk)
+                                Text(link.detail)
+                                    .font(.footnote)
+                                    .foregroundStyle(Color.gsrMuted)
+                            }
+                            .padding(.vertical, 2)
+                        }
+                    }
+                }
+              }
+            }
             ForEach(sections.topLevel) { category in
                 Section {
                     NavigationLink(value: Route.category(category)) {
@@ -51,17 +70,18 @@ struct SectionsView: View {
     }
 
     private func row(_ category: NewsCategory, isParent: Bool) -> some View {
-        HStack {
+        VStack(alignment: .leading, spacing: 4) {
             Text(category.name)
                 .font(isParent ? .gsrSerif(19, relativeTo: .headline) : .body)
                 .foregroundStyle(isParent ? Color.gsrInk : Color.gsrBody)
-            Spacer()
-            Text("\(category.count)")
-                .font(.footnote)
-                .monospacedDigit()
-                .foregroundStyle(Color.gsrMuted)
-                .accessibilityLabel("\(category.count) stories")
+            if isParent, let summary = category.description {
+                Text(summary)
+                    .font(.footnote)
+                    .foregroundStyle(Color.gsrMuted)
+                    .lineLimit(3)
+            }
         }
+        .padding(.vertical, isParent ? 2 : 0)
     }
 }
 
@@ -81,6 +101,17 @@ struct CategoryFeedView: View {
 
         ScrollView {
             VStack(spacing: 0) {
+                if let summary = category.description {
+                    Text(summary)
+                        .font(.gsrSerif(15, bold: false, relativeTo: .subheadline))
+                        .italic()
+                        .foregroundStyle(Color.gsrMuted)
+                        .lineSpacing(2)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 12)
+                    Hairline()
+                }
                 if !children.isEmpty {
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 8) {

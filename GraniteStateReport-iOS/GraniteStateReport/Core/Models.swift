@@ -90,6 +90,20 @@ struct NewsCategory: Identifiable, Hashable, Codable {
     var slug: String
     var count: Int
     var parent: Int
+    /// The site's own summary of the section. Older caches do not have it.
+    var description: String?
+}
+
+// MARK: - Reader polls
+
+/// One open "Your Voice" poll. Voting happens on the site, where residency is verified.
+struct VoicePoll: Identifiable, Hashable {
+    let question: String
+    let url: URL
+    /// The site's status chip, such as "Open \u{00B7} closes March 18".
+    let status: String?
+
+    var id: URL { url }
 }
 
 // MARK: - Live status

@@ -19,10 +19,21 @@ final class SectionStore {
         }
     }
 
+    /// Top-level sections in the order the site's menu lists them; any others follow by name.
     var topLevel: [NewsCategory] {
-        categories
+        let order = SiteDirectory.sectionOrder
+        return categories
             .filter { $0.parent == 0 }
-            .sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
+            .sorted { first, second in
+                let a = order.firstIndex(of: first.slug) ?? Int.max
+                let b = order.firstIndex(of: second.slug) ?? Int.max
+                if a != b { return a < b }
+                return first.name.localizedCaseInsensitiveCompare(second.name) == .orderedAscending
+            }
+    }
+
+    func category(slug: String) -> NewsCategory? {
+        categories.first { $0.slug == slug }
     }
 
     func children(of category: NewsCategory) -> [NewsCategory] {
@@ -60,7 +71,9 @@ final class SectionStore {
     }
 
     private func apply(_ list: [NewsCategory]) {
-        categories = list.filter { $0.count > 0 }
+        // The request already leaves out empty sections. A parent whose stories all sit in
+        // its sub-sections reports a count of zero and still belongs in the list.
+        categories = list
         byID = Dictionary(list.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
     }
 }

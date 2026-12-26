@@ -7,6 +7,8 @@ enum Route: Hashable {
     case post(id: Int)
     case slug(String)
     case category(NewsCategory)
+    case allReports
+    case hub(Hub)
 }
 
 enum AppTab: Hashable {

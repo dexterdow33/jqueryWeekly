@@ -25,6 +25,17 @@ final class HTMLTextTests: XCTestCase {
         XCTAssertEqual(HTMLText.plain("<style>.a{color:red}</style><p>Text</p>"), "Text")
     }
 
+    func testReadsOpenPollsFromTheVoiceFeed() {
+        let html = #"<h3 class="gsrv-dh">Open now</h3><section class="gsrv gsrv-card is-open" data-gsrv-poll="1"><div class="gsrv-card__top"><span class="gsrv-brand">Your Voice</span><span class="gsrv-chip gsrv-chip--open">Open &middot; closes March 18</span><span class="gsrv-chip gsrv-chip--type">One answer</span></div><h3 class="gsrv-q" id="gsrv1-q"><a href="https://granitestatereport.com/voice/poll/first/">Should the first question &amp; answer count?</a></h3><div class="gsrv-card__foot"><a href="https://granitestatereport.com/voice/poll/first/">Full results and data</a></div></section><section class="gsrv gsrv-card is-open" data-gsrv-poll="2"><span class="gsrv-chip gsrv-chip--open">Open &middot; closes Jan. 31</span><h3 class="gsrv-q" id="gsrv2-q"><a href="https://granitestatereport.com/voice/poll/second/">A second question?</a></h3></section>"#
+        let polls = HTMLText.voicePolls(in: html)
+        XCTAssertEqual(polls.count, 2)
+        XCTAssertEqual(polls.first?.question, "Should the first question & answer count?")
+        XCTAssertEqual(polls.first?.url.absoluteString, "https://granitestatereport.com/voice/poll/first/")
+        XCTAssertEqual(polls.first?.status, "Open \u{00B7} closes March 18")
+        XCTAssertEqual(polls.last?.url.absoluteString, "https://granitestatereport.com/voice/poll/second/")
+        XCTAssertTrue(HTMLText.voicePolls(in: "<p>No polls are open.</p>").isEmpty)
+    }
+
     func testFindsNarrationURL() {
         let html = #"<div class="gsr-audio"><audio controls preload="none" src="https://granitestatereport.com/wp-content/uploads/2026/11/narration.mp3"></audio></div>"#
         XCTAssertEqual(HTMLText.firstAudioURL(in: html)?.absoluteString,
@@ -103,7 +114,7 @@ final class LinkRoutingTests: XCTestCase {
         guard case .external = LinkTarget.resolve(GSR.page("support")) else {
             return XCTFail("Support must open in Safari")
         }
-        guard case .external = LinkTarget.resolve(URL(string: "mailto:granitestatereport@gmail.com")!) else {
+        guard case .external = LinkTarget.resolve(URL(string: "mailto:editor@granitestatereport.com")!) else {
             return XCTFail("Mail links must leave the app")
         }
         guard case .inApp = LinkTarget.resolve(GSR.page("about")) else {
@@ -113,6 +124,19 @@ final class LinkRoutingTests: XCTestCase {
             return XCTFail("Article links open in the reader")
         }
         XCTAssertEqual(slug, "some-story")
+    }
+
+    func testSiteLinksKeepFragments() {
+        XCTAssertEqual(GSR.link("/archive/#gsrdb-archive").absoluteString,
+                       "https://granitestatereport.com/archive/#gsrdb-archive")
+        XCTAssertNil(GSR.articleSlug(from: GSR.link("/noncompliance-list/")))
+    }
+
+    func testEveryHubHasLinks() {
+        for hub in Hub.allCases {
+            XCTAssertFalse(hub.links.isEmpty, "\(hub.rawValue) has no links")
+            XCTAssertEqual(Set(hub.links.map(\.id)).count, hub.links.count, "\(hub.rawValue) repeats a link")
+        }
     }
 
     func testPageURLs() {

@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "755947568B56D1AA104DCD45"
+               BlueprintIdentifier = "3D5F6439608C8FDAF5B6A969"
                BuildableName = "GraniteStateReport.app"
                BlueprintName = "GraniteStateReport"
                ReferencedContainer = "container:GraniteStateReport.xcodeproj">
@@ -28,7 +28,7 @@
             buildForAnalyzing = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "ED8F91E5966F079ABBE59774"
+               BlueprintIdentifier = "723EF8F8A4D7C9B0A94B4B04"
                BuildableName = "GraniteStateReportTests.xctest"
                BlueprintName = "GraniteStateReportTests"
                ReferencedContainer = "container:GraniteStateReport.xcodeproj">
@@ -44,7 +44,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "755947568B56D1AA104DCD45"
+            BlueprintIdentifier = "3D5F6439608C8FDAF5B6A969"
             BuildableName = "GraniteStateReport.app"
             BlueprintName = "GraniteStateReport"
             ReferencedContainer = "container:GraniteStateReport.xcodeproj">
@@ -55,7 +55,7 @@
             skipped = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "ED8F91E5966F079ABBE59774"
+               BlueprintIdentifier = "723EF8F8A4D7C9B0A94B4B04"
                BuildableName = "GraniteStateReportTests.xctest"
                BlueprintName = "GraniteStateReportTests"
                ReferencedContainer = "container:GraniteStateReport.xcodeproj">
@@ -77,7 +77,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "755947568B56D1AA104DCD45"
+            BlueprintIdentifier = "3D5F6439608C8FDAF5B6A969"
             BuildableName = "GraniteStateReport.app"
             BlueprintName = "GraniteStateReport"
             ReferencedContainer = "container:GraniteStateReport.xcodeproj">
@@ -94,7 +94,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "755947568B56D1AA104DCD45"
+            BlueprintIdentifier = "3D5F6439608C8FDAF5B6A969"
             BuildableName = "GraniteStateReport.app"
             BlueprintName = "GraniteStateReport"
             ReferencedContainer = "container:GraniteStateReport.xcodeproj">
